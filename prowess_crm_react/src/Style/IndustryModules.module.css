@@ -1,0 +1,206 @@
+.s1 { display:flex; flex-direction:column; gap:12px; font-family:'Nunito',system-ui,sans-serif; color:#0B1630; }
+.s2 { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+.s3 { display:flex; align-items:baseline; gap:10px; min-width:0; flex:1 1 280px; }
+.s4 { margin:0; font-size:20px; font-weight:800; letter-spacing:-0.02em; white-space:nowrap; }
+.s5 { font-size:13px; color:#4F5B76; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+.s6 { display:flex; gap:8px; flex-wrap:wrap; }
+.s7 { height:36px; border:var(--v0); border-radius:10px; background:var(--v1); color:var(--v2); font-size:14px; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:6px; padding:0 14px 0 12px; white-space:nowrap; }
+.s8 { font-family:'Material Symbols Rounded'; line-height:1; font-size:20px; font-weight: 400 !important; }
+.s9 { display:grid; grid-template-columns:var(--v0); gap:12px; }
+.s10 { background:#fff; border:1px solid #E2E7F0; border-radius:12px; padding:14px 16px; display:flex; align-items:center; gap:12px; cursor:pointer; text-align:left; color:#0B1630; min-width:0; }
+.s10:hover { border-color:#B9C8EE; }
+.s11 { width:40px; height:40px; border-radius:10px; background:var(--v0); color:var(--v1); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.s12 { font-family:'Material Symbols Rounded'; line-height:1; font-size:22px; font-weight: 400 !important; }
+.s13 { display:flex; flex-direction:column; gap:1px; min-width:0; }
+.s14 { font-size:12px; font-weight:700; color:#4F5B76; }
+.s15 { font-size:22px; font-weight:800; line-height:1.2; white-space:nowrap; }
+.s16 { font-size:12px; color:#66718A; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.s17 { background:#fff; border:1px solid #E2E7F0; border-radius:12px; padding:8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.s18 { flex:1 1 220px; max-width:340px; height:36px; border:1px solid #C9D3E6; border-radius:8px; display:flex; align-items:center; gap:6px; padding:0 10px; }
+.s19 { font-family:'Material Symbols Rounded'; line-height:1; font-size:18px; color:#66718A; font-weight: 400 !important; }
+.s20 { flex:1; min-width:0; border:0; outline:none; font-size:13px; color:#0B1630; background:transparent; font-family:inherit; }
+.s21 { display:flex; gap:6px; overflow-x:auto; flex:0 1 auto; max-width:100%; }
+.s22 { height:32px; padding:0 12px; border:var(--v0); border-radius:16px; background:var(--v1); color:var(--v2); font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; display:flex; align-items:center; gap:6px; }
+.s23 { font-size:11px; font-weight:800; opacity:.75; }
+.s24 { display:flex; background:#F0F3F8; border-radius:8px; padding:3px; gap:2px; margin-left:auto; }
+.s25 { height:30px; padding:0 12px; border:0; border-radius:6px; background:var(--v0); color:var(--v1); font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; box-shadow:var(--v2); }
+.s26 { background:#fff; border:1px solid #E2E7F0; border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+.s27 { padding:14px 16px 10px; display:flex; flex-direction:column; gap:2px; }
+.s28 { font-size:15px; font-weight:800; }
+.s29 { font-size:12px; color:#4F5B76; }
+.s30 { overflow-x:auto; }
+.s31 { min-width:var(--v0); }
+.s32 { display:grid; grid-template-columns:var(--v0); gap:12px; padding:0 16px; height:40px; align-items:center; background:#F8FAFD; border-bottom:1px solid #E2E7F0; border-top:1px solid #EEF1F6; }
+.s33 { font-size:12px; font-weight:700; color:#4F5B76; display:flex; justify-content:var(--v0); white-space:nowrap; }
+.s34 { display:grid; grid-template-columns:var(--v0); gap:12px; padding:10px 16px; min-height:56px; align-items:center; border-bottom:1px solid #EEF1F6; background:var(--v1); cursor:var(--v2); }
+.s34:hover { background:#F8FAFD; }
+.s35 { display:flex; flex-direction:column; align-items:var(--v0); gap:2px; min-width:0; }
+.s36 { font-size:var(--v0); font-weight:var(--v1); color:var(--v2); font-family:var(--v3); max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.s37 { font-size:12px; color:#66718A; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.s38 { font-size:11px; font-weight:800; padding:3px 8px; border-radius:6px; background:var(--v0); color:var(--v1); white-space:nowrap; }
+.s39 { font-size:12px; color:#66718A; white-space:nowrap; }
+.s40 { display:flex; align-items:center; gap:8px; width:100%; }
+.s41 { flex:1; height:8px; border-radius:4px; background:#EEF1F6; overflow:hidden; display:block; min-width:40px; }
+.s42 { display:block; height:100%; width:var(--v0); background:var(--v1); border-radius:4px; }
+.s43 { font-size:12px; font-weight:800; white-space:nowrap; color:var(--v0); }
+.s44 { padding:40px 24px; text-align:center; font-size:13px; color:#4F5B76; }
+.s45 { display:grid; grid-template-columns:var(--v0); gap:16px; align-items:start; }
+.s46 { display:flex; flex-direction:column; gap:16px; min-width:0; }
+.s47 { background:#fff; border:1px solid #E2E7F0; border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:12px; }
+.s48 { display:flex; flex-direction:column; gap:2px; }
+.s49 { font-size:12px; color:#4F5B76; line-height:1.45; }
+.s50 { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:8px; }
+.s51 { border:var(--v0); background:var(--v1); border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:6px; cursor:pointer; text-align:left; color:#0B1630; }
+.s52 { display:flex; align-items:center; justify-content:space-between; }
+.s53 { font-family:'Material Symbols Rounded'; line-height:1; font-size:22px; color:var(--v0); font-weight: 400 !important; }
+.s54 { font-family:'Material Symbols Rounded'; line-height:1; font-size:18px; color:var(--v0); font-weight: 400 !important; }
+.s55 { font-size:13px; font-weight:800; }
+.s56 { font-size:12px; color:#4F5B76; line-height:1.4; }
+.s57 { background:#fff; border:1px solid #E2E7F0; border-radius:12px; display:flex; flex-direction:column; }
+.s58 { padding:16px 18px 8px; display:flex; flex-direction:column; gap:2px; }
+.s59 { padding:4px 18px 12px; display:flex; flex-wrap:wrap; gap:6px; }
+.s60 { height:28px; border-radius:14px; background:#F0F3F8; color:#2E3A55; font-size:12px; font-weight:700; display:flex; align-items:center; gap:5px; padding:0 10px; }
+.s61 { font-family:'Material Symbols Rounded'; line-height:1; font-size:15px; color:#127A4D; font-weight: 400 !important; }
+.s62 { display:flex; align-items:center; gap:12px; padding:12px 18px; border-top:1px solid #EEF1F6; }
+.s63 { width:36px; height:36px; border-radius:9px; background:var(--v0); color:var(--v1); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.s64 { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.s65 { font-size:13px; font-weight:800; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.s66 { font-size:10px; font-weight:800; padding:2px 6px; border-radius:4px; background:var(--v0); color:var(--v1); text-transform:uppercase; letter-spacing:.04em; }
+.s67 { width:38px; height:22px; border:0; border-radius:11px; background:var(--v0); padding:2px; display:flex; justify-content:var(--v1); cursor:pointer; flex-shrink:0; }
+.s68 { width:18px; height:18px; border-radius:50%; background:#fff; display:block; box-shadow:0 1px 2px rgba(11,22,48,.25); }
+.s69 { font-family:'Material Symbols Rounded'; line-height:1; font-size:20px; color:#8A94A8; font-weight: 400 !important; }
+.s70 { padding:16px 18px 10px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:flex-start; }
+.s71 { display:flex; flex-direction:column; gap:2px; flex:1 1 240px; }
+.s72 { height:34px; border:1px solid #C9D3E6; border-radius:8px; background:#fff; color:#0B1630; font-size:13px; font-weight:700; cursor:pointer; padding:0 12px; display:flex; align-items:center; gap:6px; white-space:nowrap; }
+.s72:hover { background:#F5F7FB; }
+.s73 { font-family:'Material Symbols Rounded'; line-height:1; font-size:18px; font-weight: 400 !important; }
+.s74 { display:flex; gap:2px; border-bottom:1px solid #E2E7F0; overflow-x:auto; padding:0 12px; }
+.s75 { height:36px; padding:0 10px; border:0; border-bottom:var(--v0); background:transparent; color:var(--v1); font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap; margin-bottom:-1px; }
+.s76 { display:flex; align-items:center; gap:12px; padding:10px 18px; border-bottom:1px solid #EEF1F6; }
+.s77 { flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+.s78 { font-size:12px; color:#66718A; }
+.s79 { width:30px; height:30px; border:0; background:transparent; border-radius:6px; cursor:pointer; color:#4F5B76; display:flex; align-items:center; justify-content:center; }
+.s79:hover { color:#C2362B; background:#FDECEA; }
+.s80 { padding:20px 18px; font-size:13px; color:#4F5B76; }
+.s81 { background:#0B1630; color:#fff; border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:10px; }
+.s82 { font-size:12px; font-weight:700; color:#93AAE6; text-transform:uppercase; letter-spacing:.08em; }
+.s83 { font-size:18px; font-weight:800; }
+.s84 { display:flex; justify-content:space-between; gap:12px; font-size:13px; }
+.s85 { color:#B9C8EE; }
+.s86 { font-weight:800; text-align:right; }
+.s87 { padding:16px 18px 8px; display:flex; gap:10px; align-items:flex-start; flex-wrap:wrap; }
+.s88 { flex:1 1 220px; display:flex; flex-direction:column; gap:2px; }
+.s89 { height:32px; border:1px solid #C9D3E6; border-radius:8px; background:#fff; color:#1747C4; font-size:12px; font-weight:700; cursor:pointer; padding:0 10px; display:flex; align-items:center; gap:6px; white-space:nowrap; }
+.s90 { font-family:'Material Symbols Rounded'; font-weight:400; line-height:1; font-size:16px; font-weight: 400 !important; }
+.s91 { min-width:18px; height:18px; border-radius:9px; background:#B26A00; color:#fff; font-size:11px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; padding:0 5px; }
+.s92 { padding:12px 18px 4px; border-top:1px solid #EEF1F6; font-size:11px; font-weight:800; color:#8A94A8; text-transform:uppercase; letter-spacing:.08em; }
+.s93 { display:flex; flex-direction:column; gap:8px; padding:10px 18px; border-top:1px solid #EEF1F6; }
+.s94 { display:flex; align-items:center; gap:10px; }
+.s95 { width:32px; height:32px; border-radius:8px; background:var(--v0); color:var(--v1); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.s96 { flex:1; min-width:0; display:flex; flex-direction:column; }
+.s97 { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.s98 { height:30px; border:0; border-radius:8px; background:var(--v0); color:var(--v1); font-size:12px; font-weight:700; cursor:pointer; padding:0 10px; display:flex; align-items:center; gap:6px; }
+.s99 { height:30px; border:var(--v0); border-radius:8px; background:var(--v1); color:#11379E; font-size:12px; font-weight:700; cursor:pointer; padding:0 10px; display:flex; align-items:center; gap:6px; }
+.s100 { flex:1; }
+.s101 { height:30px; border:1px solid #C9D3E6; border-radius:8px; background:#fff; color:#0B1630; font-size:12px; font-weight:700; cursor:pointer; padding:0 10px; display:flex; align-items:center; gap:6px; }
+.s101:hover { background:#F5F7FB; }
+.s102 { font-family:'Material Symbols Rounded'; line-height:1; font-size:16px; color:#4F5B76; font-weight: 400 !important; }
+.s103 { background:#F5F7FB; border:1px solid #E2E7F0; border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:10px; }
+.s104 { background:#fff; border:1px solid #DCE6FB; border-radius:8px; display:flex; flex-direction:column; }
+.s105 { height:38px; border:0; background:transparent; color:#11379E; font-size:12px; font-weight:800; cursor:pointer; padding:0 10px; display:flex; align-items:center; gap:6px; text-align:left; }
+.s106 { font-family:'Material Symbols Rounded'; font-weight:400; line-height:1; font-size:17px; font-weight: 400 !important; }
+.s107 { font-family:'Material Symbols Rounded'; font-weight:400; line-height:1; font-size:18px; font-weight: 400 !important; }
+.s108 { margin:0; padding:0 12px 12px 32px; display:flex; flex-direction:column; gap:6px; font-size:12px; line-height:1.5; color:#2E3A55; }
+.s109 { display:flex; flex-direction:column; gap:5px; }
+.s110 { font-size:11px; font-weight:800; color:#8A94A8; text-transform:uppercase; letter-spacing:.08em; padding-top:4px; }
+.s111 { flex:1; display:flex; flex-direction:column; gap:1px; }
+.s112 { font-size:12px; font-weight:700; color:#2E3A55; }
+.s113 { font-size:11px; color:#66718A; }
+.s114 { width:36px; height:20px; border:0; border-radius:10px; background:var(--v0); padding:2px; display:flex; justify-content:var(--v1); cursor:pointer; flex-shrink:0; }
+.s115 { width:16px; height:16px; border-radius:50%; background:#fff; display:block; }
+.s116 { height:34px; border:1px solid #C9D3E6; border-radius:8px; padding:0 8px; font-size:13px; font-weight:600; color:#0B1630; background:#fff; outline:none; }
+.s117 { height:34px; border:var(--v0); border-radius:8px; padding:0 10px; font-size:13px; font-weight:600; color:#0B1630; outline:none; background:#fff; font-family:var(--v1); }
+.s117:focus { border-color:#1747C4; box-shadow:0 0 0 3px #DCE6FB; }
+.s118 { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.s119 { font-size:13px; font-weight:700; color:var(--v0); flex:1; min-width:0; }
+.s120 { height:30px; border:1px solid #C9D3E6; border-radius:8px; background:#fff; color:#1747C4; font-size:12px; font-weight:700; cursor:pointer; padding:0 10px; }
+.s121 { display:flex; gap:6px; align-items:flex-start; }
+.s122 { flex:1; min-width:0; background:#0B1630; color:#DCE6FB; border-radius:8px; padding:8px 10px; font-size:11px; line-height:1.5; font-family:'IBM Plex Mono',monospace; word-break:break-all; }
+.s123 { font-size:11px; font-weight:700; color:#C2362B; }
+.s124 { display:flex; gap:8px; justify-content:space-between; align-items:center; flex-wrap:wrap; padding-top:4px; border-top:1px solid #E2E7F0; }
+.s125 { height:32px; border:0; background:transparent; color:#1747C4; font-size:12px; font-weight:700; cursor:pointer; padding:0 4px; display:flex; align-items:center; gap:4px; }
+.s126 { display:flex; gap:8px; }
+.s127 { height:32px; border:1px solid #C9D3E6; border-radius:8px; background:#fff; color:#0B1630; font-size:12px; font-weight:700; cursor:pointer; padding:0 12px; }
+.s128 { height:32px; border:0; border-radius:8px; background:#1747C4; color:#fff; font-size:12px; font-weight:700; cursor:pointer; padding:0 14px; }
+.s129 { background:#fff; border:1px solid #E2E7F0; border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:10px; }
+.s130 { border:var(--v0); background:var(--v1); border-radius:10px; padding:10px 12px; display:flex; gap:10px; align-items:center; cursor:pointer; text-align:left; color:#0B1630; }
+.s131 { font-family:'Material Symbols Rounded'; line-height:1; font-size:20px; color:var(--v0); font-weight: 400 !important; }
+.s132 { display:flex; flex-direction:column; gap:1px; }
+.s133 { display:flex; flex-direction:column; gap:8px; padding-top:10px; border-top:1px solid #EEF1F6; }
+.s134 { border:0; background:transparent; display:flex; align-items:center; gap:10px; padding:0; cursor:pointer; font-size:13px; color:#0B1630; text-align:left; }
+.s135 { width:18px; height:18px; border-radius:5px; border:var(--v0); background:var(--v1); color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.s136 { font-family:'Material Symbols Rounded'; line-height:1; font-size:14px; font-weight: 400 !important; }
+.s137 { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.s138 { height:30px; border:1px solid #1747C4; border-radius:8px; background:#fff; color:#1747C4; font-size:12px; font-weight:700; cursor:pointer; padding:0 10px; display:flex; align-items:center; gap:4px; }
+.s139 { font-family:'Material Symbols Rounded'; line-height:1; font-size:16px; font-weight: 400 !important; }
+.s140 { position:fixed; inset:0; background:rgba(11,22,48,.35); z-index:80; display:flex; justify-content:flex-end; }
+.s141 { width:100%; max-width:660px; height:100%; background:#F5F7FB; overflow-y:auto; display:flex; flex-direction:column; box-shadow:-12px 0 32px rgba(11,22,48,.18); }
+.s142 { background:#fff; border-bottom:1px solid #E2E7F0; padding:18px 20px; display:flex; flex-direction:column; gap:10px; position:sticky; top:0; z-index:2; }
+.s143 { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+.s144 { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.s145 { display:flex; gap:6px; flex-wrap:wrap; }
+.s146 { font-size:11px; font-weight:800; padding:3px 8px; border-radius:6px; background:var(--v0); color:var(--v1); }
+.s147 { font-size:19px; font-weight:800; line-height:1.3; }
+.s148 { font-size:13px; color:#4F5B76; }
+.s149 { width:34px; height:34px; border:0; border-radius:8px; background:#F0F3F8; cursor:pointer; color:#0B1630; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.s150 { height:34px; border:var(--v0); border-radius:8px; background:var(--v1); color:var(--v2); font-size:13px; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:6px; padding:0 12px; white-space:nowrap; }
+.s151 { padding:16px 20px 28px; display:flex; flex-direction:column; gap:12px; }
+.s152 { background:#fff; border:1px solid #E2E7F0; border-radius:12px; padding:14px; display:flex; align-items:center; overflow-x:auto; }
+.s153 { display:flex; align-items:center; flex-shrink:0; }
+.s154 { display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; }
+.s155 { width:22px; height:22px; border-radius:50%; background:var(--v0); border:var(--v1); color:#fff; display:flex; align-items:center; justify-content:center; }
+.s156 { font-size:11px; font-weight:700; color:var(--v0); text-align:center; line-height:1.25; }
+.s157 { width:var(--v0); height:2px; background:var(--v1); margin:0 -30px 18px; display:block; }
+.s158 { padding:14px 16px 8px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.s159 { font-size:14px; font-weight:800; }
+.s160 { border:0; background:transparent; color:#1747C4; font-size:13px; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:4px; padding:4px; }
+.s161 { font-family:'Material Symbols Rounded'; line-height:1; font-size:17px; font-weight: 400 !important; }
+.s162 { margin:0 16px 14px; padding:10px 12px; border-radius:8px; background:var(--v0); color:var(--v1); font-size:13px; font-weight:600; line-height:1.5; }
+.s163 { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px 16px; padding:4px 16px 16px; }
+.s164 { display:flex; flex-direction:column; gap:2px; min-width:0; }
+.s165 { font-size:12px; color:#66718A; font-weight:600; }
+.s166 { font-size:13px; font-weight:700; color:#0B1630; line-height:1.4; word-break:break-word; }
+.s167 { display:flex; flex-direction:column; padding:0 8px 8px; }
+.s168 { display:flex; align-items:flex-start; gap:10px; padding:8px; border-radius:8px; background:var(--v0); }
+.s169 { width:28px; height:28px; border-radius:8px; background:var(--v0); color:var(--v1); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.s170 { font-size:13px; font-weight:var(--v0); line-height:1.4; }
+.s171 { font-size:12px; color:#66718A; line-height:1.4; }
+.s172 { font-size:12px; font-weight:800; color:var(--v0); white-space:nowrap; text-align:right; }
+.s173 { font-size:13px; color:#66718A; padding:4px 8px 8px; }
+.s174 { display:flex; flex-direction:column; gap:12px; padding:0 16px 16px; }
+.s175 { display:flex; flex-direction:column; gap:6px; }
+.s176 { font-size:11px; font-weight:800; color:#66718A; text-transform:uppercase; letter-spacing:.06em; }
+.s177 { border:var(--v0); border-radius:10px; padding:10px 12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:var(--v1); }
+.s178 { flex:1 1 200px; min-width:0; display:flex; flex-direction:column; gap:1px; }
+.s179 { font-size:13px; font-weight:800; color:var(--v0); }
+.s180 { position:fixed; inset:0; background:rgba(11,22,48,.45); z-index:95; overflow-y:auto; display:flex; padding:24px 16px; }
+.s181 { margin:auto; width:100%; max-width:540px; background:#fff; border-radius:16px; box-shadow:0 20px 48px rgba(11,22,48,.22); display:flex; flex-direction:column; }
+.s182 { padding:18px 20px 10px; display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+.s183 { display:flex; flex-direction:column; gap:3px; }
+.s184 { font-size:13px; color:#4F5B76; line-height:1.45; }
+.s185 { width:32px; height:32px; border:0; border-radius:8px; background:#F0F3F8; cursor:pointer; color:#0B1630; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.s186 { padding:6px 20px 18px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.s187 { grid-column:var(--v0); display:flex; flex-direction:column; gap:6px; min-width:0; }
+.s188 { font-size:13px; font-weight:600; }
+.s189 { color:#C2362B; }
+.s190 { height:40px; border:var(--v0); border-radius:10px; padding:0 12px; font-size:14px; color:#0B1630; outline:none; background:#fff; min-width:0; font-family:inherit; }
+.s190:focus { border-color:#1747C4; box-shadow:0 0 0 3px #DCE6FB; }
+.s191 { border:var(--v0); border-radius:10px; padding:10px 12px; font-size:14px; color:#0B1630; outline:none; resize:vertical; line-height:1.5; font-family:inherit; }
+.s191:focus { border-color:#1747C4; box-shadow:0 0 0 3px #DCE6FB; }
+.s192 { height:40px; border:var(--v0); border-radius:10px; padding:0 10px; font-size:14px; color:#0B1630; background:#fff; outline:none; min-width:0; font-family:inherit; }
+.s193 { height:34px; padding:0 12px; border-radius:8px; border:var(--v0); background:var(--v1); color:var(--v2); font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap; }
+.s194 { border-radius:10px; background:#F5F7FB; border:1px solid #E2E7F0; padding:10px 12px; font-size:13px; color:#0B1630; line-height:1.55; white-space:pre-line; }
+.s195 { font-size:12px; color:#C2362B; font-weight:700; }
+.s196 { padding:14px 20px; border-top:1px solid #E2E7F0; display:flex; justify-content:flex-end; gap:8px; }
+.s197 { height:40px; border:1px solid #C9D3E6; border-radius:10px; background:#fff; color:#0B1630; font-size:14px; font-weight:700; cursor:pointer; padding:0 16px; }
+.s198 { height:40px; border:0; border-radius:10px; background:var(--v0); color:#fff; font-size:14px; font-weight:700; cursor:pointer; padding:0 18px; }

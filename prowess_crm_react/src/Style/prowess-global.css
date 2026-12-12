@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=swap');
+
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{background:#F5F7FB;color:#0B1630;font-family:'Nunito',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font-family:inherit}input::placeholder{color:#8A94A8}
+a{color:#1747C4;text-decoration:none}a:hover{color:#11379E;text-decoration:underline}
+[data-scroll]{scrollbar-width:thin;scrollbar-color:#C9D3E6 transparent}
+@keyframes pspin{to{transform:rotate(360deg)}}
+
+
+*{box-sizing:border-box}body{margin:0;background:#F5F7FB;font-family:'Nunito',system-ui,sans-serif;color:#0B1630}button,input,select{font-family:inherit}a{color:#1747C4}a:hover{color:#11379E}
+
+*{box-sizing:border-box}body{margin:0;background:#F5F7FB;font-family:'Nunito',system-ui,sans-serif;color:#0B1630}button,input,select,textarea{font-family:inherit}a{color:#1747C4}a:hover{color:#11379E}
+
+*{box-sizing:border-box}body{margin:0;background:#F5F7FB;font-family:'Nunito',system-ui,sans-serif;color:#0B1630}button,input,textarea,select{font-family:inherit}input::placeholder,textarea::placeholder{color:#8A94A8}a{color:#1747C4;text-decoration:none}a:hover{color:#11379E;text-decoration:underline}
+
+a{color:#1747C4;text-decoration:none}a:hover{color:#11379E;text-decoration:underline}
