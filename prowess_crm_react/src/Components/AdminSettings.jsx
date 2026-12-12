@@ -4,6 +4,7 @@ import api, { BASE_URL } from '../api';
 import S from '../Style/AdminSettings.module.css';
 import './i18n.js';
 import EnterpriseSettings from './EnterpriseSettings.jsx';
+import UserMaster from './UserMaster.jsx';
 
 
 const AKEY='prowess.crm.admin.v1';
@@ -103,7 +104,7 @@ class AdminSettings extends React.Component {
     r.railFlat=flat.map(([k,l])=>({k,label:l}));r.onTabSel=e=>this.setState({tab:e.target.value});
     const cu=flat.find(x=>x[0]===s.tab)||flat[0];r.cur={label:cu[1],icon:cu[2],desc:cu[3]};
     r.isEnt=!['company','users','roles','masters','prefs','custom'].includes(s.tab);
-    r.ro=!!this.props.readOnly;r.uName=this.props.userName||'Vikram Shah';r.uCount2=d.users.filter(u=>u.status!=='Disabled').length;
+    r.um={users:d.users,branches:brNames,roles:ROLES,perms:d.perms,scope:d.scope,avail:inner,setUsers:(list,msg)=>this.commit(x=>{x.users=list;},msg||null)};r.ro=!!this.props.readOnly;r.uName=this.props.userName||'Vikram Shah';r.uCount2=d.users.filter(u=>u.status!=='Disabled').length;
     if(!this._toastFn)this._toastFn=m=>this.say(m);r.toastFn=this._toastFn;r.openAssign=this.props.openAssign||null;
     return r;}
 
@@ -149,40 +150,7 @@ class AdminSettings extends React.Component {
 </div>
 </>) : null}
 
-{(v?.isUsers) ? (<>
-<section className={S.s48}>
-<div className={S.s49}>
-<div className={S.s50}><span className={S.s51}>search</span><input value={v?.uq} onChange={v?.onUq} placeholder="Search name, ID or email" className={S.s52} /></div>
-<span className={S.s53}>{v?.uCount}</span>
-<button onClick={v?.openInvite} className={S.s54}><span className={S.s55}>person_add</span>Invite user</button>
-</div>
-{(v?.inviteOpen) ? (<>
-<div className={S.s56}>
-<input value={v?.inv?.name} onChange={v?.inv?.onName} placeholder="Full name" className={S.s57} />
-<input value={v?.inv?.email} onChange={v?.inv?.onEmail} placeholder="name@sahyadri-ind.in" className={S.s58} />
-<select value={v?.inv?.role} onChange={v?.inv?.onRole} className={S.s59}>{(v?.roleOpts || []).map((o, $index) => (<React.Fragment key={$index}><option value={o?.v}>{o?.label}</option></React.Fragment>))}</select>
-<select value={v?.inv?.branch} onChange={v?.inv?.onBranch} className={S.s59}>{(v?.branchOpts || []).map((o, $index) => (<React.Fragment key={$index}><option value={o}>{o}</option></React.Fragment>))}</select>
-<button onClick={v?.inv?.send} className={S.s60}>Send invite</button>
-<button onClick={v?.inv?.cancel} className={S.s61}>Cancel</button>
-{(v?.inv?.hasErr) ? (<><span className={S.s62}>{v?.inv?.err}</span></>) : null}
-</div>
-</>) : null}
-<div data-scroll="1" className={S.s63}>
-<table className={S.s64}>
-<thead><tr>{(v?.uHeads || []).map((h, $index) => (<React.Fragment key={$index}><th className={S.s65}>{h}</th></React.Fragment>))}</tr></thead>
-<tbody>{(v?.users || []).map((u, $index) => (<React.Fragment key={$index}><tr className={S.s66} style={{'--v0': u?.op}}>
-<td className={S.s67}><div className={S.s68}><span className={S.s69}>{u?.ini}</span><div className={S.s70}><span className={S.s71}>{u?.name}</span><span className={S.s72}>{u?.email}</span></div></div></td>
-<td className={S.s73}>{u?.emp}</td>
-<td className={S.s67}><select value={u?.role} onChange={u?.onRole} className={S.s74}>{(v?.roleOpts || []).map((o, $index) => (<React.Fragment key={$index}><option value={o?.v}>{o?.label}</option></React.Fragment>))}</select></td>
-<td className={S.s67}><select value={u?.branch} onChange={u?.onBranch} className={S.s75}>{(v?.branchOpts || []).map((o, $index) => (<React.Fragment key={$index}><option value={o}>{o}</option></React.Fragment>))}</select></td>
-<td className={S.s67}><span className={S.s76} style={{'--v0': u?.stBg, '--v1': u?.stFg}}>{u?.status}</span></td>
-<td className={S.s77}>{u?.last}</td>
-<td className={S.s78}><button onClick={u?.act} className={S.s79} style={{'--v0': u?.actFg}}>{u?.actLbl}</button></td>
-</tr></React.Fragment>))}</tbody>
-</table>
-</div>
-</section>
-</>) : null}
+{(v?.isUsers) ? (<><UserMaster users={v?.um?.users} setUsers={v?.um?.setUsers} branches={v?.um?.branches} roles={v?.um?.roles} perms={v?.um?.perms} scope={v?.um?.scope} userName={v?.uName} readOnly={v?.ro} toast={v?.toastFn} avail={v?.um?.avail} embedded={true} /></>) : null}
 
 {(v?.isRoles) ? (<>
 <section className={S.s48}>

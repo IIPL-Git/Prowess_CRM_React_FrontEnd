@@ -6,3 +6,4 @@ export { default as Reports } from './Reports.jsx';
 export { default as LeadFormBuilder } from './LeadFormBuilder.jsx';
 export { default as IndustryModules } from './IndustryModules.jsx';
 export { default as SourceConnect } from './SourceConnect.jsx';
+export {default as UserMaster} from './UserMaster.jsx';
