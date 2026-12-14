@@ -1,6 +1,6 @@
 import React from 'react';
 // eslint-disable-next-line no-unused-vars
-import api, { BASE_URL } from '../api';
+import api, { BASE_URL, setUnauthorizedHandler } from '../api';
 import S from '../Style/ProwessCrmWeb.module.css';
 import './i18n.js';
 import Reports from './Reports.jsx';
@@ -371,8 +371,18 @@ class ProwessCrmWeb extends React.Component {
     this.onKey=e=>{if(e.key==='Escape'){this.setState({menu:null,drawer:false,mSearch:false,modal:null});}
       const t=e.target.tagName;if(e.key==='/'&&t!=='INPUT'&&t!=='TEXTAREA'&&this.state.screen==='app'){e.preventDefault();if(this.searchRef.current)this.searchRef.current.focus();else this.setState({mSearch:true});}};
     window.addEventListener('keydown',this.onKey);
+    // JWT: an expired or invalid token (401) sends the user back to the login screen
+    setUnauthorizedHandler(()=>{
+      if(this.state.screen==='app'){
+        api.logout();
+        this.setState({screen:'login',menu:null,drawer:false,lid:'',lpw:'',loginStep:'creds',otp:'',sso:null});
+        this.toast('Session expired. Please sign in again.');
+      }
+    });
+    // A saved "app" screen with a dead token: this call returns 401 and triggers the handler above
+    if(this.state.screen==='app')api.get('/auth/me').catch(()=>{});
   }
-  componentWillUnmount(){window.removeEventListener('resize',this.onResize);window.removeEventListener('keydown',this.onKey);clearTimeout(this.tt);}
+  componentWillUnmount(){setUnauthorizedHandler(null);window.removeEventListener('resize',this.onResize);window.removeEventListener('keydown',this.onKey);clearTimeout(this.tt);}
   componentDidUpdate(){const s=this.state;{const pl=s.tenant&&s.tenant.admin&&s.tenant.admin.prefs&&s.tenant.admin.prefs.oppLayout;if(pl!==this._pl){const first=this._pl===undefined;this._pl=pl;if(!first&&pl){const k=Object.keys(OPROF).find(x=>OPROF[x].label===pl);if(k)setTimeout(()=>this.switchProf(k,true),0);}}}try{localStorage.setItem(LS,JSON.stringify({screen:s.screen,role:s.role,page:s.page,collapsed:s.collapsed,pinned:!s.collapsed,company:s.company,read:s.read,profiles:s.profiles,cols:s.cols,savedViews:s.savedViews,leadId:s.leadId,custId:s.custId,oppId:s.oppId,orules:s.orules,visitId:s.visitId,nprefs:s.nprefs,tenant:s.tenant}));if(s.visits!==this._sv){this._sv=s.visits;localStorage.setItem(VKEY,JSON.stringify(s.visits));}if(s.opps!==this._so){this._so=s.opps;localStorage.setItem(OKEY+'.'+OP_CUR,JSON.stringify(s.opps));}if(s.asg!==this._sa){this._sa=s.asg;localStorage.setItem(AKEY,JSON.stringify(s.asg));}if(s.leads!==this._sl){this._sl=s.leads;localStorage.setItem(LKEY,JSON.stringify(s.leads));}if(s.customers!==this._sc){this._sc=s.customers;localStorage.setItem(CKEY,JSON.stringify(s.customers));}}catch(e){}}
   switchProf(p,fromSettings){if(!OPROF[p]||p===this.state.oprof)return;applyProf(p);try{localStorage.setItem(OPKEY,p);}catch(e){}const O=loadOpps(this.state.customers);const lbl=OPROF[p].label;if(!fromSettings)this._pl=lbl;
     this.setState(s=>({oprof:p,opps:O,ov:OV0(),form:s.form&&s.form.kind==='opp'?null:s.form,oppId:O.some(o=>o.id===s.oppId)?s.oppId:null,tenant:!fromSettings&&s.tenant&&s.tenant.admin?{...s.tenant,admin:{...s.tenant.admin,prefs:{...s.tenant.admin.prefs,oppLayout:lbl}}}:s.tenant}));this.toast('Opportunity layout: '+lbl+'. Showing demo opportunities for this layout.');}
@@ -385,8 +395,14 @@ class ProwessCrmWeb extends React.Component {
     if(!id)errId='Enter your employee ID or work email';else if(id.includes('@')&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(id))errId='Enter a valid work email';
     if(!s.lpw)errPw='Enter your password';else if(s.lpw.length<6)errPw='Password must be at least 6 characters';
     if(errId||errPw){this.setState({errId,errPw});return;}
-    const role=ORDER.find(k=>USERS[k].email===id.toLowerCase()||USERS[k].empId===id.toUpperCase())||'sales';
-    this.setState({loading:true,errId:'',errPw:''});setTimeout(()=>this.setState({loading:false,loginStep:'mfa',pendingRole:role,otp:'',errOtp:''}),600);}
+    this.setState({loading:true,errId:'',errPw:''});
+    api.login(id,s.lpw).then(r=>{
+      const rl=String((r.user&&r.user.role)||'').toLowerCase();
+      const role=ORDER.includes(rl)?rl:(rl==='admin'?'director':'sales'); // admin has no screen of its own yet
+      this.enter(role);
+    }).catch(e=>{
+      this.setState({loading:false,errPw:e&&e.message?e.message:'Sign-in failed. Try again.'});
+    });}
   verifyOtp(){const s=this.state;const c=(s.otp||'').trim();if(!/^\d{6}$/.test(c)){this.setState({errOtp:'Enter the 6-digit code'});return;}this.setState({loading:true,errOtp:''});setTimeout(()=>this.enter(s.pendingRole||'sales'),600);}
   sso(p){if(this.state.sso)return;this.setState({sso:p});setTimeout(()=>this.enter('sales'),1100);}
   enter(role){this.setState({screen:'app',role,loading:false,loginStep:'creds',otp:'',sso:null,page:'dashboard',lpw:'',company:'sis',branch:'all',emp:'all',team:'all',period:this.profile(role).period,drill:null,menu:null});}
@@ -547,7 +563,7 @@ class ProwessCrmWeb extends React.Component {
       sbSpacer:mode==='rail'&&s.drawer,drawerOpen:s.drawer,openDrawer:()=>this.setState({drawer:true,menu:null}),closeDrawer:()=>this.setState({drawer:false}),
       showCollapseBtn:(mode==='full'&&sbExpanded)||s.drawer,collapseIcon:s.drawer?'close':s.collapsed?'push_pin':'keyboard_double_arrow_left',collapseTitle:s.collapsed?'Keep sidebar open':'Auto-hide sidebar',
       toggleCollapse:()=>s.drawer?this.setState({drawer:false}):this.setState({collapsed:!s.collapsed,sbHover:false}),
-      nav,user:u,goProfile:()=>this.go('profile'),logout:()=>this.setState({screen:'login',menu:null,drawer:false,lid:'',lpw:'',loginStep:'creds',otp:'',sso:null}),openHelp:()=>this.setState({menu:'help',drawer:false}),
+      nav,user:u,goProfile:()=>this.go('profile'),logout:()=>{api.logout();this.setState({screen:'login',menu:null,drawer:false,lid:'',lpw:'',loginStep:'creds',otp:'',sso:null});},openHelp:()=>this.setState({menu:'help',drawer:false}),
       showBurger:mode!=='full',showCrumbs:!isMobile,crumbs,pageTitle,
       showSearchInput:vw>=1100,showSearchIcon:vw<1100,searchRef:this.searchRef,q:s.q,onQ:e=>this.setState({q:e.target.value,menu:'search'}),openSearch:()=>this.setState({menu:'search'}),
       searchOpen:s.menu==='search'&&!!q,searchBorder:s.menu==='search'?'#1747C4':'#E2E7F0',results,noResults:!!q&&!results.length,searchHead:results.length+' result'+(results.length===1?'':'s')+' in '+(role==='sales'?'your records':role==='manager'?'West team records':'all records'),
