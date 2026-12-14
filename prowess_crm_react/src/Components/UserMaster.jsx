@@ -48,13 +48,22 @@ const owned=u=>{const k=hs(u.name),s=u.role==='sales',m=u.role==='manager';retur
 const defPerms=()=>{const p={};const base={sales:['View','Create','Edit'],manager:['View','Create','Edit','Export'],director:ACTS.slice(),admin:ACTS.slice()};ROLES0.forEach(([r])=>{p[r]={};MODS.forEach(([m])=>{let a=base[r].slice();if(r==='sales'&&['assign','settings'].includes(m))a=[];if(r==='sales'&&m==='reports')a=['View'];if(r==='manager'&&m==='settings')a=['View'];p[r][m]=a;});});return p;};
 
 class UserMaster extends React.Component {
-  state={local:DEMO,view:'list',idx:-1,draft:null,err:{},tab:'profile',q:'',fr:'All roles',fb:'All branches',fs:'All statuses',chk:{},dm:null,toast:'',vw:window.innerWidth};
-  componentDidMount(){this._rs=()=>this.setState({vw:window.innerWidth});window.addEventListener('resize',this._rs);}
-  componentWillUnmount(){window.removeEventListener('resize',this._rs);clearTimeout(this._tt);}
-  users(){return (this.props.users||this.state.local).map(ext);}
+  state={api:null,local:DEMO,view:'list',idx:-1,draft:null,err:{},tab:'profile',q:'',fr:'All roles',fb:'All branches',fs:'All statuses',chk:{},dm:null,toast:'',vw:window.innerWidth};
+  componentDidMount(){this._rs=()=>this.setState({vw:window.innerWidth});window.addEventListener('resize',this._rs);this._on=true;this.load();}
+  load(){return api.get('/users').then(r=>{if(this._on)this.setState({api:Array.isArray(r)?r:[]});}).catch(e=>{this.say('Could not load users from the server ('+((e&&e.message)||'error')+'). Showing sample data.');});}
+  sync(list,msg){const old=this.state.api||[];
+    const key=u=>JSON.stringify([u.name,u.emp,u.email,u.mobile||'',u.role,u.branch,u.manager||'',u.status,u.lang||'English']);
+    const body=u=>({name:u.name,emp:u.emp,email:u.email,mobile:u.mobile||'',role:u.role,branch:u.branch,manager:u.manager||'',status:u.status,lang:u.lang||'English'});
+    const jobs=[];let temp='';
+    list.forEach(u=>{if(!u.id){jobs.push(api.post('/users',body(u)).then(r=>{if(r&&r.tempPassword)temp=' Temporary password for '+u.email+': '+r.tempPassword;}));}
+      else{const o=old.find(x=>x.id===u.id);if(!o||key(o)!==key(u))jobs.push(api.put('/users/'+u.id,body(u)));}});
+    if(!jobs.length){if(msg)this.say(msg);return;}
+    Promise.all(jobs).then(()=>this.load()).then(()=>this.say((msg||'Saved.')+temp)).catch(e=>{this.say((e&&e.message)||'Could not save.');this.load();});}
+  componentWillUnmount(){this._on=false;window.removeEventListener('resize',this._rs);clearTimeout(this._tt);}
+  users(){return (this.state.api||this.props.users||this.state.local).map(ext);}
   me(){return this.props.userName||'Vikram Shah';}
   say(m){if(this.props.toast){this.props.toast(m);return;}clearTimeout(this._tt);this.setState({toast:m});this._tt=setTimeout(()=>this.setState({toast:''}),3200);}
-  put(list,msg){if(this.props.readOnly){this.say(this.props.readOnlyMsg||'Only Management can change users.');return false;}if(this.props.setUsers)this.props.setUsers(list,msg);else{this.setState({local:list});if(msg)this.say(msg);}return true;}
+  put(list,msg){if(this.props.readOnly){this.say(this.props.readOnlyMsg||'Only Management can change users.');return false;}if(this.state.api){this.sync(list,msg);return true;}if(this.props.setUsers)this.props.setUsers(list,msg);else{this.setState({local:list});if(msg)this.say(msg);}return true;}
   admins(list){return list.filter(u=>u.role==='admin'&&u.status==='Active').length;}
   openDm(ids){const U=this.users(),me=this.me();if(ids.some(i=>U[i].name===me)){this.say('You can\'t deactivate your own account.');return;}const left=U.filter((u,i)=>!ids.includes(i));if(ids.some(i=>U[i].role==='admin'&&U[i].status==='Active')&&this.admins(left)<1){this.say('At least one active administrator is required.');return;}
     const act=ids.filter(i=>U[i].status!=='Disabled');if(!act.length){this.say('Already deactivated.');return;}this.setState({dm:{ids:act,to:'',take:{leads:1,opps:1,fus:1,cust:1},err:''}});}
@@ -143,7 +152,7 @@ class UserMaster extends React.Component {
       r.noDevices=!r.devices.length;r.devSub=r.devices.length?r.devices.length+' active session'+(r.devices.length>1?'s':''):'No active sessions';
       r.signOutAll=()=>{if(!r.devices.length){this.say('No active sessions.');return;}devAct(x=>{x.devices=[];},orig.name+' signed out everywhere.','Signed out on all devices');};
       r.creds=[{l:'Sign-in method',v:dr.signin},{l:'Two-step verification',v:dr.mfa},{l:'Password last changed',v:dr.signin==='Password'?dr.pwChanged:'Managed by identity provider'},{l:'Access ends',v:dr.expiry?fmtD(dr.expiry):'No end date'}];
-      r.resetPw=()=>{if(dr.signin!=='Password'){this.say(dr.name+' signs in with '+dr.signin+'. Reset the password there.');return;}devAct(x=>{x.devices=[];},'Reset link sent to '+dr.email+'. Existing sessions were signed out.','Password reset link sent');};
+      r.resetPw=()=>{if(dr.signin!=='Password'){this.say(dr.name+' signs in with '+dr.signin+'. Reset the password there.');return;}if(this.state.api&&dr.id){api.post('/users/'+dr.id+'/reset-password',{}).then(x=>{this.say('New temporary password for '+dr.email+': '+(x&&x.tempPassword||''));this.load();}).catch(e=>this.say((e&&e.message)||'Could not reset the password.'));return;}devAct(x=>{x.devices=[];},'Reset link sent to '+dr.email+'. Existing sessions were signed out.','Password reset link sent');};
       r.resetMfa=()=>devAct(()=>{},'Two-step verification reset. '+dr.name+' sets it up again at next sign-in.','Two-step verification reset');
       r.hist=(dr.hist||[]).map(h=>h);
     }
